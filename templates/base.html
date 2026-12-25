@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ brand.NAME }} · {{ brand.TAGLINE }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}An independent press for literary fiction, poetry, non-fiction, and translation.{% endblock %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="site">
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="mark" href="{% url 'home' %}" aria-label="{{ brand.NAME }} home">
+                <span class="mark-rune" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M4 4l16 16M4 12h12M4 20L20 4"/>
+                    </svg>
+                </span>
+                <span class="mark-name">{{ brand.SHORT }}</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+                <a class="nav-link" href="{% url 'services' %}">Services</a>
+                <a class="nav-link" href="{% url 'authors' %}">Authors</a>
+                <a class="nav-link" href="{% url 'events' %}">Events</a>
+                <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <div class="footer-mark">{{ brand.NAME }}</div>
+                <p class="footer-tag">{{ brand.TAGLINE }}</p>
+                <p class="runes-strip" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-head">Contact</h3>
+                <a class="footer-link" href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a>
+                <a class="footer-link" href="{% url 'contact' %}">Send a message →</a>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-head">Submissions</h3>
+                <a class="footer-link" href="mailto:{{ brand.SUBMISSIONS }}">{{ brand.SUBMISSIONS }}</a>
+            </div>
+        </div>
+        <div class="container footer-base">
+            <span class="footer-mono">© {% now "Y" %} {{ brand.NAME }}</span>
+        </div>
+    </footer>
+
+</div>
+
+{% if messages %}
+<ul class="messages">
+    {% for m in messages %}
+    <li class="message message-{{ m.tags }}">{{ m }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% block extra_body %}{% endblock %}
+<script>
+(function () {
+    document.querySelectorAll('[data-carousel]').forEach(function (root) {
+        var track = root.querySelector('[data-track]');
+        if (!track) return;
+        var slides = Array.prototype.slice.call(track.children);
+        var dotsWrap = root.querySelector('[data-dots]');
+        var prev = root.querySelector('[data-prev]');
+        var next = root.querySelector('[data-next]');
+        if (!slides.length) return;
+        var index = 0;
+        var timer = null;
+
+        if (slides.length <= 1) root.classList.add('is-single');
+
+        slides.forEach(function (_, i) {
+            if (!dotsWrap) return;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'carousel-dot' + (i === 0 ? ' is-active' : '');
+            b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            b.addEventListener('click', function () { go(i); });
+            dotsWrap.appendChild(b);
+        });
+        var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.children) : [];
+
+        function setActive(i) {
+            index = i;
+            dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+        }
+        function go(i) {
+            i = Math.max(0, Math.min(i, slides.length - 1));
+            track.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+            setActive(i);
+        }
+        if (prev) prev.addEventListener('click', function () { go(index - 1); });
+        if (next) next.addEventListener('click', function () { go(index + 1); });
+
+        var pending = null;
+        track.addEventListener('scroll', function () {
+            if (pending) return;
+            pending = setTimeout(function () {
+                pending = null;
+                var i = 0, best = Infinity;
+                for (var k = 0; k < slides.length; k++) {
+                    var d = Math.abs(slides[k].offsetLeft - track.scrollLeft);
+                    if (d < best) { best = d; i = k; }
+                }
+                if (i !== index) setActive(i);
+            }, 60);
+        });
+
+        if (slides.length > 1 && root.hasAttribute('data-autorotate')) {
+            function start() { timer = setInterval(function () { go(index + 1 > slides.length - 1 ? 0 : index + 1); }, 6000); }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+            root.addEventListener('mouseenter', stop);
+            root.addEventListener('mouseleave', start);
+            root.addEventListener('focusin', stop);
+            root.addEventListener('focusout', start);
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stop(); else start();
+            });
+            start();
+        }
+
+        window.addEventListener('resize', function () {
+            track.scrollTo({ left: slides[index].offsetLeft, behavior: 'auto' });
+        });
+    });
+})();
+</script>
+</body>
+</html>

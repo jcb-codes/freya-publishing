@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Authors · {{ brand.NAME }}{% endblock %}
+
+{% block content %}
+
+<!-- ============ AUTHORS ============ -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Authors</p>
+            <h1 class="section-title">Our authors</h1>
+        </div>
+
+        <div class="author-carousel">
+            <h2 class="author-name">Author One</h2>
+            <div class="carousel carousel--covers" data-carousel>
+                <div class="carousel-track" data-track>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                </div>
+                <button class="carousel-nav prev" type="button" data-prev aria-label="Previous covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
+                </button>
+                <button class="carousel-nav next" type="button" data-next aria-label="Next covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M9 6l6 6-6 6"/>
+                    </svg>
+                </button>
+                <div class="carousel-dots" data-dots></div>
+            </div>
+        </div>
+
+        <div class="author-carousel">
+            <h2 class="author-name">Author Two</h2>
+            <div class="carousel carousel--covers" data-carousel>
+                <div class="carousel-track" data-track>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                </div>
+                <button class="carousel-nav prev" type="button" data-prev aria-label="Previous covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
+                </button>
+                <button class="carousel-nav next" type="button" data-next aria-label="Next covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M9 6l6 6-6 6"/>
+                    </svg>
+                </button>
+                <div class="carousel-dots" data-dots></div>
+            </div>
+        </div>
+
+        <div class="author-carousel">
+            <h2 class="author-name">Author Three</h2>
+            <div class="carousel carousel--covers" data-carousel>
+                <div class="carousel-track" data-track>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                    <figure class="slide"><div class="cover-placeholder">Cover</div></figure>
+                </div>
+                <button class="carousel-nav prev" type="button" data-prev aria-label="Previous covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
+                </button>
+                <button class="carousel-nav next" type="button" data-next aria-label="Next covers">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M9 6l6 6-6 6"/>
+                    </svg>
+                </button>
+                <div class="carousel-dots" data-dots></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Services · {{ brand.NAME }}{% endblock %}
+
+{% block content %}
+
+<!-- ============ SERVICES ============ -->
+<section class="section about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-lead">
+                <p class="eyebrow">About the house</p>
+                <h1 class="about-title">A small house with a long view.</h1>
+            </div>
+            <div class="about-prose">
+                <p>
+                    {{ brand.NAME }} is an independent publishing house working with
+                    authors across literary fiction, poetry, non-fiction, and
+                    translation. We publish in print and digital, and we advise
+                    authors on the wider shape of their careers.
+                </p>
+                <p>
+                    We believe in the long view of a book. A manuscript is not a
+                    unit of content to be churned through a funnel. It is years of
+                    a person's attention, and the work of publishing it is to
+                    honour that, not extract from it. We take on a small list
+                    each year and give each title the editorial attention it
+                    deserves.
+                </p>
+                <p>
+                    Whether you arrive with a finished manuscript, a rough draft,
+                    or a question about which publishing route fits your work, the
+                    door is open.
+                </p>
+                <a class="btn btn-ghost about-cta" href="{% url 'contact' %}">Get in touch</a>
+            </div>
+        </div>
+
+        <div class="cards about-cards">
+            <article class="card">
+                <h3 class="card-title">Full package</h3>
+                <ul class="card-list">
+                    <li>Advice/industry steering for content and length</li>
+                    <li>Genre review</li>
+                    <li>Access to experienced beta readers with specialist subject knowledge</li>
+                    <li>Line/Technical editing</li>
+                    <li>Developmental editing</li>
+                    <li>Manuscript formatting to upload specifications</li>
+                    <li>Cover design/creation/formatting to upload specifications and dimensions</li>
+                    <li>KDP management of ebook/paperback</li>
+                    <li>Negotiation/pitch to audio publishers</li>
+                    <li>Ongoing management/advertising including royalty reports</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3 class="card-title">Diet Publishing</h3>
+                <ul class="card-list">
+                    <li>Line/Technical editing</li>
+                    <li>Manuscript formatting to upload specifications</li>
+                    <li>Cover design/creation/formatting to upload specifications and dimensions</li>
+                    <li>KDP management of ebook/paperback</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

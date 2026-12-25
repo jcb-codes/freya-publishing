@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Events · {{ brand.NAME }}{% endblock %}
+
+{% block content %}
+
+<!-- ============ EVENTS ============ -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Events</p>
+            <h1 class="section-title">Upcoming events</h1>
+        </div>
+
+        <article class="event">
+            <div class="event-meta">
+                <p class="eyebrow">Date TBC · Manchester UK</p>
+                <h2 class="event-title">Devon C Ford meet and greet</h2>
+            </div>
+            <div class="event-body">
+                <p>
+                    DCF will be making an appearance for one day only to speak
+                    with his readers. Have your questions ready!
+                </p>
+                <a class="btn btn-primary" href="{% url 'contact' %}">Sign up</a>
+            </div>
+        </article>
+
+        <article class="event">
+            <div class="event-meta">
+                <p class="eyebrow">Date TBC · YouTube</p>
+                <h2 class="event-title">Live Online Podcast</h2>
+            </div>
+            <div class="event-body">
+                <p>
+                    Devon C Ford and JC Burns will be discussing their work,
+                    writing process and taking questions from the audience.
+                </p>
+                <a class="btn btn-primary" href="{% url 'contact' %}">Sign up</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+{% endblock %}

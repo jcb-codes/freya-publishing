@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact · {{ brand.NAME }}{% endblock %}
+{% block description %}Send a message, ask a question, or submit a manuscript enquiry.{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-title">Send us a <em>word</em>.</h1>
+        <p class="page-lead">
+            Manuscript, project, or just a question. We read everything and reply
+            to anything that's a fit for the house.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+
+            <form class="contact-form" method="post">
+                {% csrf_token %}
+                <div class="form-row">
+                    <label class="field-label" for="id_name">Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="field-err">{{ form.name.errors|join:' ' }}</span>{% endif %}
+                </div>
+                <div class="form-row">
+                    <label class="field-label" for="id_email">Email</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<span class="field-err">{{ form.email.errors|join:' ' }}</span>{% endif %}
+                </div>
+                <div class="form-row">
+                    <label class="field-label" for="id_subject">Subject <span class="optional">(optional)</span></label>
+                    {{ form.subject }}
+                    {% if form.subject.errors %}<span class="field-err">{{ form.subject.errors|join:' ' }}</span>{% endif %}
+                </div>
+                <div class="form-row">
+                    <label class="field-label" for="id_message">Message</label>
+                    {{ form.message }}
+                    {% if form.message.errors %}<span class="field-err">{{ form.message.errors|join:' ' }}</span>{% endif %}
+                </div>
+                <button class="btn btn-primary form-submit" type="submit">Send message</button>
+                {{ form.website }}
+            </form>
+
+            <aside class="contact-aside">
+                <div class="aside-block">
+                    <h3 class="footer-head">General</h3>
+                    <a class="aside-link" href="mailto:{{ brand.EMAIL }}">{{ brand.EMAIL }}</a>
+                </div>
+                <div class="aside-block">
+                    <h3 class="footer-head">Submissions</h3>
+                    <a class="aside-link" href="mailto:{{ brand.SUBMISSIONS }}">{{ brand.SUBMISSIONS }}</a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

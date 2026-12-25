@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============ BANNER CAROUSEL ============ -->
+<section class="banner">
+    <div class="container">
+        <div class="carousel" data-carousel data-autorotate>
+            <div class="carousel-track" data-track>
+                <figure class="slide">
+                    <img src="{% static 'img/mg_banner.png' %}" alt="{{ brand.NAME }} banner" fetchpriority="high">
+                </figure>
+                <figure class="slide">
+                    <a href="{% url 'events' %}">
+                        <img src="{% static 'img/dcfbanner.png' %}" alt="{{ brand.NAME }} — upcoming events" loading="lazy">
+                    </a>
+                </figure>
+                {# Add more <figure class="slide">...</figure> slides here as banners arrive #}
+            </div>
+            <button class="carousel-nav prev" type="button" data-prev aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M15 6l-6 6 6 6"/>
+                </svg>
+            </button>
+            <button class="carousel-nav next" type="button" data-next aria-label="Next slide">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M9 6l6 6-6 6"/>
+                </svg>
+            </button>
+            <div class="carousel-dots" data-dots></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">What we do</p>
+            <h2 class="section-title">An independent house for the written word</h2>
+        </div>
+        <div class="section-prose">
+            <p>
+                {{ brand.NAME }} publishes literary fiction, poetry, non-fiction,
+                and translation in print and digital. We edit manuscripts at every
+                stage — from first-draft development to final copy — and advise
+                authors on the wider shape of their careers.
+            </p>
+            <p>
+                A small list each year, handled end to end: developmental and line
+                editing, cover design and typesetting, ebook and web editions, and
+                practical guidance on contracts, rights, and route-to-market.
+                Modern formats, accessible by default, and no walled gardens.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-band">
+    <div class="container">
+        <div class="cta-inner">
+            <div>
+                <h2 class="cta-title">Have a manuscript, or a question?</h2>
+                <p class="cta-sub">Tell us where the work is at. We'll tell you honestly whether we can help.</p>
+            </div>
+            <a class="btn btn-primary cta-btn" href="{% url 'contact' %}">Start a conversation</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
